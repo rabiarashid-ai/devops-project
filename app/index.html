@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>NoteFlow — DevOps Demo App</title>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;800&family=DM+Mono:wght@300;400&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="style.css"/>
+</head>
+<body>
+  <div class="grain"></div>
+
+  <header>
+    <div class="logo">NoteFlow<span class="dot">.</span></div>
+    <div class="tagline">A DevOps Pipeline Demo</div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <h1>Capture.<br>Track.<br><span class="accent">Ship.</span></h1>
+      <p class="sub">A minimal note tracker built to demonstrate a full DevOps pipeline — Docker, GitHub Actions, and Terraform.</p>
+    </section>
+
+    <section class="form-section">
+      <div class="form-card">
+        <h2>Add a Note</h2>
+        <div class="input-group">
+          <input type="text" id="noteTitle" placeholder="Note title..." maxlength="60" />
+        </div>
+        <div class="input-group">
+          <textarea id="noteBody" placeholder="What's on your mind?" maxlength="300" rows="3"></textarea>
+        </div>
+        <div class="input-row">
+          <select id="noteTag">
+            <option value="idea">💡 Idea</option>
+            <option value="task">✅ Task</option>
+            <option value="bug">🐛 Bug</option>
+            <option value="note">📝 Note</option>
+          </select>
+          <button id="addBtn" onclick="addNote()">Add Note</button>
+        </div>
+        <p class="char-count" id="charCount">0 / 300</p>
+      </div>
+    </section>
+
+    <section class="notes-section">
+      <div class="notes-header">
+        <h2>Your Notes <span id="noteCount" class="badge">0</span></h2>
+        <button class="clear-btn" onclick="clearAll()">Clear All</button>
+      </div>
+      <div id="notesList" class="notes-grid"></div>
+      <div id="emptyState" class="empty-state">
+        <div class="empty-icon">◎</div>
+        <p>No notes yet. Add one above.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>Built with HTML/CSS/JS · Served via Nginx · Containerized with Docker</p>
+    <p class="pipeline-info">Pipeline: <span>GitHub Actions</span> · IaC: <span>Terraform</span></p>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
